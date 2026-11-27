@@ -1,0 +1,16 @@
+{
+  "name": "ECONOQUEST: Board Game",
+  "short_name": "ECONOQUEST",
+  "description": "Digital board game sa Ekonomiks para sa Grade 9",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#4b1a73",
+  "theme_color": "#4b1a73",
+  "lang": "fil",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

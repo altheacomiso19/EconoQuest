@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4b1a73">
+<title>ECONOQUEST: Board Game</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- A. PANGUNAHING MENU -->
+<section id="menu" class="screen active">
+  <div class="hero">
+    <div class="heroTokens"><img src="assets/construction.png" alt="Construction Worker"><img src="assets/farmer.png" alt="Farmer"><img src="assets/cook.png" alt="Cook"><img src="assets/businesswoman.png" alt="Businesswoman"></div>
+    <h1 class="logo">ECONOQUEST</h1>
+    <p class="sub">Board Game sa Ekonomiks para sa Grade 9</p>
+    <div class="menuBtns">
+      <button class="btn big" id="mPlay">Maglaro</button>
+      <button class="btn" id="mInstr">Panuto</button>
+      <button class="btn" id="mTeacher">Kontrol ng Guro</button>
+    </div>
+    <div class="about">
+      <h3>Tungkol sa Laro</h3>
+      <p>Ang ECONOQUEST ay board game na pandagdag na gawain sa pagtuturo ng Ekonomiks sa Grade 9. Apat na pangkat ang maglalaro, magpapaligsahan sa pagsagot ng mga tanong tungkol sa GDP at GNP, at mag-iipon ng puntos hanggang matapos ang oras o may makarating sa FINISH.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Panuto -->
+<section id="instr" class="screen">
+  <div class="panel wide">
+    <h2>Panuto ng Laro</h2>
+    <ol class="rules">
+      <li>Apat ang pangkat. Bawat pangkat ay pipili ng isang kinatawan na magsisilbing token sa board game.</li>
+      <li>Magsisimula ang lahat ng pangkat sa <b>START</b>.</li>
+      <li>Magkakaroon ng paglalaro ayon sa pagkakasunod: Pangkat 1 → 2 → 3 → 4. Sa bawat turn, magro-roll ang pangkat ng dalawang dice (bawat isa ay 1 hanggang 3). Ang kabuuan ang bilang ng hakbang.</li>
+      <li>Pagdating ng token sa isang tile, sasagutin ng pangkat ang tanong na kulay ng tile: <b class="c-pink">Pink</b> at <b class="c-purple">Purple</b> (GDP, +50 puntos) o <b class="c-blue">Blue</b> (Situation: GDP o GNP, +30 puntos).</li>
+      <li>May <b>5 segundong talakayan</b> bago pumili ng sagot. Kapag mali ang sagot, walang puntos at mananatili ang token sa tile.</li>
+      <li>Kapag tumigil ang token sa <b class="c-green">berdeng special tile</b>, bubunot ng card: <b>Bonus (+15)</b> o <b>Minus (−5)</b>.</li>
+      <li>Natatapos ang laro kapag naubos ang oras na itinakda ng guro, o kapag may token na dumating o dumaan sa <b>FINISH</b>. Ang pangkat na may <b>pinakamaraming puntos</b> ang panalo, kahit hindi sila ang unang nakarating sa FINISH.</li>
+    </ol>
+    <button class="btn" data-go="menu">Bumalik sa Menu</button>
+  </div>
+</section>
+
+<!-- B. SETUP NG PANGKAT -->
+<section id="setup" class="screen">
+  <div class="panel wide">
+    <h2>Pag-setup ng mga Pangkat</h2>
+    <div id="setupGroups" class="setupGrid"></div>
+    <label class="durRow">Tagal ng laro (minuto):
+      <input id="setupMin" type="number" min="1" max="180" value="20" inputmode="numeric">
+    </label>
+    <p class="note">Hindi awtomatikong magsisimula ang oras. Ang guro ang magsisimula nito sa loob ng laro.</p>
+    <div class="row"><button class="btn big" id="setupStart">Simulan ang Laro</button><button class="btn" data-go="menu">Bumalik</button></div>
+  </div>
+</section>
+
+<!-- C. PANGUNAHING BOARD -->
+<section id="game" class="screen">
+  <header class="topbar">
+    <div class="turnBox" id="turnBox"></div>
+    <div class="timerBox"><span id="timerTxt">00:00</span><small id="timerState"></small></div>
+    <div class="tools">
+      <button class="icon" id="tSound" title="Tunog" aria-label="Tunog">🔊</button>
+      <button class="icon" id="tAnim" title="Animasyon" aria-label="Animasyon">✨</button>
+      <button class="btn small" id="tTeacher">Kontrol ng Guro</button>
+    </div>
+  </header>
+  <div class="gameWrap">
+    <div class="boardwrap"><div class="board" id="board"></div><div id="pauseBanner" class="pauseBanner" hidden>NAKA-PAUSE ANG LARO</div></div>
+    <div class="lower">
+      <div class="dicePanel">
+        <div class="dice"><div class="die" id="d1"></div><div class="die" id="d2"></div></div>
+        <div id="total" class="total">Igulong ang dice</div>
+        <button class="btn big" id="rollBtn">Igulong ang Dice</button>
+        <button class="btn small" id="startTimerBtn" hidden>Simulan ang Oras (Guro)</button>
+        <p id="hint" class="hint"></p>
+      </div>
+      <div id="scoreboard" class="scoreboard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- F. RESULTA -->
+<section id="results" class="screen">
+  <div class="panel wide center">
+    <h2 id="resTitle">Resulta</h2>
+    <p id="resReason" class="note"></p>
+    <div id="resWinner" class="winnerBanner"></div>
+    <ol id="resList" class="rank"></ol>
+    <div id="resTie"></div>
+    <div class="row"><button class="btn big" id="resAgain">Maglaro Muli</button><button class="btn" id="resMenu">Bumalik sa Menu</button></div>
+  </div>
+</section>
+
+<!-- D/E. TANONG AT SPECIAL CARD -->
+<div class="ov" id="qov"><div id="qbox" class="qcard"></div></div>
+<!-- Kontrol ng guro -->
+<div class="ov" id="tov"><div id="tbox" class="panel tpanel"></div></div>
+<!-- Kumpirmasyon -->
+<div class="ov top" id="cov"><div class="panel small"><p id="cText"></p><div class="row"><button class="btn" id="cYes">Oo</button><button class="btn alt" id="cNo">Hindi</button></div></div></div>
+<!-- Ipagpatuloy ang laro? -->
+<div class="ov top" id="rov"><div class="panel small"><h3>May naka-save na laro</h3><p id="rText"></p><div class="row"><button class="btn" id="rYes">Ipagpatuloy</button><button class="btn alt" id="rNew">Bagong Laro</button></div></div></div>
+<div id="confetti"></div>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
